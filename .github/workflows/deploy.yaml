@@ -37,13 +37,19 @@ on:
       faro-url:
         type: string
         default: "https://faro.stackunderflow.no/collect"
+      # Runner for the deploy job. Private repos pass `runner: ci-home` to
+      # build on the home ci VM (infra/CI.md); default keeps GitHub-hosted
+      # (free for public repos; repos without self-hosted agents unaffected).
+      runner:
+        type: string
+        default: "ubuntu-latest"
     secrets:
       faro_api_key:
         required: false
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     permissions:
       contents: write
       packages: write
